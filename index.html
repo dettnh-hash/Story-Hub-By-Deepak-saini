@@ -1,1 +1,54 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111027">
+<title>Story Hub By Deepak</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111027;color:#f8f7ff;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:linear-gradient(135deg,#32145e,#17133b);text-align:center}
+header h1{margin:0;font-size:25px;color:#ffd66b}header p{margin:8px 0 0;color:#d9d2f5}
+.wrap{max-width:720px;margin:auto;padding:16px}
+input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid #514779;background:#201c3d;color:white;font-size:16px;margin:8px 0 18px}
+h2{font-size:18px;margin:10px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#211d3e;border:1px solid #3c345e;border-radius:15px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cover{height:105px;border-radius:10px;background:linear-gradient(135deg,#542c8b,#c17b35);display:flex;align-items:center;justify-content:center;font-size:30px}
+.card h3{font-size:16px;margin:3px 0}.meta{font-size:12px;color:#c5bfdf}.price{font-weight:bold;color:#ffd66b}
+button{border:0;border-radius:10px;padding:11px;background:#ffd66b;color:#211532;font-weight:bold;font-size:14px;cursor:pointer}
+footer{text-align:center;color:#aaa3c8;padding:22px 10px;font-size:13px}
+.notice{font-size:12px;color:#bcb5d8;margin:14px 0}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Story Hub By Deepak</h1><p>All Stories • Choose & Order</p></header>
+<main class="wrap">
+<input id="search" placeholder="🔍 Story का नाम खोजें..." oninput="filterStories()">
+<h2>📚 Available Stories</h2>
+<div class="grid" id="stories"></div>
+<p class="notice">ऑर्डर करने से पहले कीमत और उपलब्धता DM में कन्फर्म करें।</p>
+</main>
+<footer>By Deepak • Story Hub By Deepak • Telegram Mini App</footer>
+<script>
+const contact = "Dsdeepaksaini0";
+const stories = [
+ {name:"Mahagatha",episodes:"Episode details पूछें",price:"Price पूछें"},
+ {name:"Brahmyoddha The Destroyer",episodes:"Episode details पूछें",price:"Price पूछें"},
+ {name:"Divine Romance System",episodes:"Episode details पूछें",price:"Price पूछें"},
+ {name:"Primordial Bloodbound",episodes:"Episode details पूछें",price:"Price पूछें"},
+ {name:"Magical Medicine World",episodes:"Episode details पूछें",price:"Price पूछें"},
+ {name:"अपनी पसंद की स्टोरी",episodes:"नाम DM करें",price:"Price पूछें"}
+];
+function render(list){document.getElementById("stories").innerHTML=list.map(s=>`
+<div class="card"><div class="cover">📖</div><h3>${s.name}</h3>
+<div class="meta">${s.episodes}</div><div class="price">${s.price}</div>
+<button onclick="order('${s.name.replace(/'/g,"\\'")}')">Order Now</button></div>`).join("");}
+function filterStories(){const q=document.getElementById("search").value.toLowerCase();render(stories.filter(s=>s.name.toLowerCase().includes(q)));}
+function order(name){const msg=encodeURIComponent("Hi, mujhe "+name+" story order karni hai. Price aur details bata dein.");window.open("https://t.me/"+contact+"?text="+msg,"_blank");}
+render(stories);
+</script>
+</body>
+</html>
